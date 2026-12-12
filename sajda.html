@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>sajda</title>
+<meta name="claude:search" content="صفحة حب رومانسية بسيطة اسمها sajda. فيها عداد أيام وساعات وثواني من يوم 29 نوفمبر، وكلمات حلوة، واسم omar و sajda جنب بعض، وعبارة بحبك بخط جميل. تصميم وردي ناعم مع قلوب طايرة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Dancing+Script:wght@600;700&family=Tajawal:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fff1f4;--bg2:#ffd9e2;--ink:#6b1d36;--soft:#a14862;--card:rgba(255,255,255,.65);--accent:#e8486f;--line:rgba(232,72,111,.25);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a0f1a;--bg2:#4a1428;--ink:#ffe3ea;--soft:#f2a6b9;--card:rgba(255,255,255,.08);--accent:#ff6b8f;--line:rgba(255,107,143,.3)}}
+:root[data-theme="dark"]{--bg1:#2a0f1a;--bg2:#4a1428;--ink:#ffe3ea;--soft:#f2a6b9;--card:rgba(255,255,255,.08);--accent:#ff6b8f;--line:rgba(255,107,143,.3)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--ink);font-family:'Tajawal',sans-serif;overflow-x:hidden;position:relative}
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:28px 18px 48px;text-align:center}
+h1{font-family:'Dancing Script',cursive;font-size:clamp(3rem,16vw,5rem);margin:6px 0 0;color:var(--accent);direction:ltr;line-height:1.1}
+.sub{color:var(--soft);margin:0 0 22px}
+.names{font-family:'Dancing Script',cursive;font-size:clamp(1.8rem,9vw,2.6rem);direction:ltr;margin:18px 0}
+.love{font-family:'Aref Ruqaa',serif;font-size:clamp(3.2rem,18vw,5.5rem);color:var(--accent);margin:4px 0 20px;animation:beat 1.6s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 12px;backdrop-filter:blur(6px);margin:14px 0}
+.card p{margin:0 0 12px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid b{display:block;font-size:clamp(1.5rem,8vw,2.2rem);color:var(--accent);font-variant-numeric:tabular-nums}
+.grid span{font-size:.85rem;color:var(--soft)}
+.words p{font-size:1.15rem;line-height:1.9;margin:10px 0}
+.heart{position:fixed;bottom:-30px;z-index:1;color:var(--accent);opacity:.5;animation:up linear forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.love{animation:none}.heart{display:none}}
+</style>
+</head>
+<body>
+<main>
+  <h1>sajda</h1>
+  <p class="sub">حاجة صغيرة من قلبي ليكي</p>
+
+  <div class="names">omar \ sajda</div>
+  <div class="love">بحبك</div>
+
+  <div class="card">
+    <p>بقالنا مع بعض من يوم 29/11</p>
+    <div class="grid">
+      <div><b id="d">0</b><span>يوم</span></div>
+      <div><b id="h">0</b><span>ساعة</span></div>
+      <div><b id="m">0</b><span>دقيقة</span></div>
+      <div><b id="s">0</b><span>ثانية</span></div>
+    </div>
+  </div>
+
+  <div class="card words">
+    <p style="color:var(--ink)">وأنا جنبك الدنيا أحلى.</p>
+    <p style="color:var(--ink)">ضحكتك أحلى حاجة في يومي.</p>
+  </div>
+</main>
+<script>
+// تاريخ البداية: 29 نوفمبر 2026 (غيّر السنة هنا لو مختلفة)
+var start=new Date(2026,10,29,0,0,0);
+function pad(n){return n<10?'0'+n:''+n}
+function tick(){
+  var diff=Math.max(0,Math.floor((Date.now()-start.getTime())/1000));
+  document.getElementById('d').textContent=Math.floor(diff/86400);
+  document.getElementById('h').textContent=pad(Math.floor(diff%86400/3600));
+  document.getElementById('m').textContent=pad(Math.floor(diff%3600/60));
+  document.getElementById('s').textContent=pad(diff%60);
+}
+tick();setInterval(tick,1000);
+function heart(){
+  var e=document.createElement('div');e.className='heart';e.textContent='♥';
+  e.style.left=Math.random()*100+'vw';
+  e.style.fontSize=(14+Math.random()*22)+'px';
+  e.style.animationDuration=(6+Math.random()*5)+'s';
+  document.body.appendChild(e);
+  setTimeout(function(){e.remove()},11500);
+}
+setInterval(heart,700);
+</script>
+</body>
+</html>
